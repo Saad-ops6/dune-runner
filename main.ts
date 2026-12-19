@@ -1,15 +1,18 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// DUNE RUNNER — Red Sea Rescue Run.
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
+// You lift off from a strip beside the water and thread a small rescue plane along a coast where
+// turquoise shallows give way to pale sand and dark basalt ridges. Nine glowing rings mark the
+// route inland; each one you pass cleanly keeps the run alive, and the last leg brings you back
+// down to the runway, where the touchdown is scored on alignment, sink rate and speed. Fly it
+// from behind the tail when you want the scenery, or from the seat when you want the instruments:
+// a working altimeter, airspeed tape and heading ribbon sit in front of you in cockpit view.
+//
+// Everything ships as plain static files in game/ — one page, no build step, no network calls —
+// so any desktop browser can open it offline and play with keyboard and mouse. This entrypoint
+// (Node, standard library only) copies game/ and screenshots/ into the output folder and writes
+// dossier.json there for the judges, using the vendored make.fun library in vendor/.
+//
+// To run the packaging step locally, point MAKEFUN_OUTPUT_DIR at a folder you own:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -43,6 +46,7 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  console.log('DUNE RUNNER is packed and its dossier is ready for the judges.');
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
